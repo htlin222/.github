@@ -1,0 +1,13 @@
+# Copy to the root of a citable repo, then replace every REPO / TODO value.
+# Adds GitHub's "Cite this repository" button. Not inherited from htlin222/.github.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software # or: dataset
+title: "TODO: title of this repo, not of the one you copied from"
+abstract: "TODO: one or two sentences."
+authors:
+  - family-names: "Lin"
+    given-names: "Hsieh-Ting"
+    orcid: "https://orcid.org/0009-0002-3974-4528"
+license: MIT # must match LICENSE
+repository-code: "https://github.com/htlin222/REPO"

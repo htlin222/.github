@@ -55,8 +55,11 @@ jobs:
         run: |
           RUN=""; [ -f uv.lock ] && RUN="uv run"
           if ls -d tests test 2>/dev/null | grep -q . || find . -name 'test_*.py' -not -path './.venv/*' | grep -q .; then
-            $RUN python -m pytest -q
-          else
-            echo "::notice::No tests found — compiling sources instead"
-            python -m compileall -q -x '/\.venv/' .
+            # uv projects run in .venv, so borrow pytest when the project doesn't declare it
+            if [ -n "$RUN" ] && ! $RUN python -c 'import pytest' 2>/dev/null; then RUN="uv run --with pytest"; fi
+            rc=0; $RUN python -m pytest -q || rc=$?
+            # pytest exits 5 when it collects nothing (e.g. an empty tests/ folder)
+            [ "$rc" -eq 5 ] || exit "$rc"
           fi
+          echo "::notice::No tests found — compiling sources instead"
+          python -m compileall -q -x '/\.venv/' .
